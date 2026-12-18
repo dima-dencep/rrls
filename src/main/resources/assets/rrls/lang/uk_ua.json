@@ -9,8 +9,6 @@
     "rrls.configuration.rgbProgress": "Барвистий",
     "rrls.configuration.rgbProgress.tooltip": "§cМОЖЕ ВИКЛИКАТИ ЕПІЛЕПСІЮ.",
     "rrls.configuration.miniRender": "Промальовувати малу (також приховану) версію накладення",
-    "rrls.configuration.enableScissor": "Обрізати промальовування типового накладення",
-    "rrls.configuration.enableScissor.tooltip": "Увімкніть це, якщо вікно заливається кольором (переважно чорним).",
     "rrls.configuration.type": "Що видно при перезавантаженні",
     "rrls.configuration.reloadText": "Видимий текст, якщо вище вибрано TEXT",
     "rrls.configuration.interpolateProgress": "Прогрес інтерполяції",
