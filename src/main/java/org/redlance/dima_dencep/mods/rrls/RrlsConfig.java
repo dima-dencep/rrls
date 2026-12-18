@@ -23,7 +23,6 @@ public interface RrlsConfig extends AdvancedService {
     HideType hideType();
     boolean blockOverlay();
     boolean miniRender();
-    boolean enableScissor();
     Type type();
     boolean rgbProgress();
     String reloadText();

@@ -25,7 +25,6 @@ public abstract class ForgeLikeConfigImpl extends FallbackConfigImpl {
     public final ModConfigSpec.EnumValue<HideType> hideType;
     public final ModConfigSpec.BooleanValue blockOverlay;
     public final ModConfigSpec.BooleanValue miniRender;
-    public final ModConfigSpec.BooleanValue enableScissor;
 
     // Splash
     public final ModConfigSpec.EnumValue<Type> type;
@@ -57,7 +56,6 @@ public abstract class ForgeLikeConfigImpl extends FallbackConfigImpl {
         this.hideType = builder.defineEnum("hideOverlays", super.hideType());
         this.blockOverlay = builder.define("blockOverlay", super.blockOverlay());
         this.miniRender = builder.define("miniRender", super.miniRender());
-        this.enableScissor = builder.define("enableScissor", super.enableScissor());
         builder.pop();
 
         builder.push("splash");
@@ -101,11 +99,6 @@ public abstract class ForgeLikeConfigImpl extends FallbackConfigImpl {
     @Override
     public boolean miniRender() {
         return this.miniRender.get();
-    }
-
-    @Override
-    public boolean enableScissor() {
-        return this.enableScissor.get();
     }
 
     @Override

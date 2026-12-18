@@ -19,7 +19,7 @@ import org.redlance.dima_dencep.mods.rrls.Rrls;
 import net.neoforged.fml.common.Mod;
 import org.redlance.dima_dencep.mods.rrls.RrlsConfig;
 import org.redlance.dima_dencep.mods.rrls.neoforge.config.NeoForgeConfigImpl;
-import org.redlance.dima_dencep.mods.rrls.screens.ConfigurationSectionScreenProxy;
+import org.redlance.dima_dencep.mods.rrls.neoforge.screens.ConfigurationSectionScreenProxy;
 
 @Mod(value = Rrls.MOD_ID, dist = Dist.CLIENT)
 public class RrlsForge extends Rrls {

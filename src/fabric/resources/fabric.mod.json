@@ -43,7 +43,7 @@
   ],
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",
-    "minecraft": ">=${fabric_minecraft_version}"
+    "minecraft": ">=${fabric_minimum_minecraft_version}"
   },
   "recommends": {
     "forgeconfigapiport": ">=${fcapip_version}"

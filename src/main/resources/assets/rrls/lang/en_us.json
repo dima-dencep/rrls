@@ -9,8 +9,6 @@
   "rrls.configuration.rgbProgress": "Colorful",
   "rrls.configuration.rgbProgress.tooltip": "§cMAY CAUSE EPILEPSY",
   "rrls.configuration.miniRender": "Render a mini (aka hidden) version of the overlay",
-  "rrls.configuration.enableScissor": "Trim the rendering of the default overlay",
-  "rrls.configuration.enableScissor.tooltip": "Enable this if the window is flooded with color (mostly black)",
   "rrls.configuration.type": "What will be displayed on reloading",
   "rrls.configuration.reloadText": "The text that will be displayed if TEXT is selected above",
   "rrls.configuration.interpolateProgress": "Interpolate progress",

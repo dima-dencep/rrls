@@ -134,9 +134,6 @@ dependencies {
 
     // Common
     implementation("fuzs.forgeconfigapiport:forgeconfigapiport-common-neoforgeapi:${fcapip_version}")
-    compileOnly("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${fcapip_version}") {
-        transitive = false
-    }
 
     // Fabric
     fabricImplementation("net.fabricmc:fabric-loader:${fabric_loader_version}")
@@ -172,20 +169,22 @@ shadowJar {
     filesMatching('META-INF/jarjar/metadata.json') {
         filter { it.replace('META-INF/jarjar/', 'META-INF/jars/') }
     }
-
-    // Other
-    exclude 'org/redlance/dima_dencep/mods/rrls/utils/GuiGraphicsGenerator**'
 }
 
+def templateProperties = [
+        version                         : version.toString(),
+        fabric_loader_version           : fabric_loader_version,
+        fcapip_version                  : fcapip_version,
+        // Another workaround
+        fabric_minimum_minecraft_version: minimum_minecraft_version.replace('-snapshot-', '-alpha.'),
+        minimum_minecraft_version       : minimum_minecraft_version,
+        minimum_neoforge_version        : minimum_neoforge_version,
+]
+
 [tasks.processResources, tasks.processFabricResources, tasks.processNeoforgeResources].each {
-    def buildProps = rootProject.properties.clone()
-    buildProps.put("version", version)
-
-    // Another workaround
-    buildProps.put("fabric_minecraft_version", minecraft_version.replace('-snapshot-', '-alpha.'))
-
+    it.inputs.properties(templateProperties)
     it.filesMatching(["META-INF/neoforge.mods.toml", "fabric.mod.json"]) {
-        expand buildProps
+        expand templateProperties
     }
 }
 

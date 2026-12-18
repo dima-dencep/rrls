@@ -13,7 +13,6 @@
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.redlance.dima_dencep.mods.rrls.RrlsConfig;
 import org.redlance.dima_dencep.mods.rrls.duck.OverlayExtender;
-import org.redlance.dima_dencep.mods.rrls.utils.DummyGuiGraphics;
 import org.redlance.dima_dencep.mods.rrls.utils.OverlayHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.LoadingOverlay;
@@ -62,7 +61,7 @@ public abstract class NeoForgeLoadingOverlayMixin extends LoadingOverlay {
     public void rrls$render(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
         boolean earlyLoadingScreenClosed = !StartupNotificationManager.getCurrentProgress().contains(progressMeter);
 
-        if (context instanceof DummyGuiGraphics || RrlsConfig.INSTANCE.skipForgeOverlay() || earlyLoadingScreenClosed) {
+        if (RrlsConfig.INSTANCE.skipForgeOverlay() || earlyLoadingScreenClosed) {
             if (!earlyLoadingScreenClosed) { // Stop forge's early loading screen
                 progressMeter.complete();
                 displayWindow.close();

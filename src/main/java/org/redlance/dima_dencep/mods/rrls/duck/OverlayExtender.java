@@ -18,7 +18,7 @@ public interface OverlayExtender {
     OverlayHelper.State rrls$getState();
     void rrls$setState(OverlayHelper.State state);
 
-    default void rrls$miniRender(GuiGraphicsExtractor graphics, float partialTick) {
+    default void rrls$miniRender(GuiGraphicsExtractor graphics) {
         throw new UnsupportedOperationException("The '" + getClass().getCanonicalName() + "' overlay doesn't have a mini-render!");
     }
 

@@ -10,8 +10,8 @@
 
 package org.redlance.dima_dencep.mods.rrls.fabric;
 
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
-import net.neoforged.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import org.redlance.dima_dencep.mods.rrls.Rrls;
 import net.fabricmc.api.ClientModInitializer;
 import org.redlance.dima_dencep.mods.rrls.RrlsConfig;

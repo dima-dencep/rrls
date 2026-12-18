@@ -43,7 +43,7 @@ jobs:
         uses: christian-draeger/read-properties@1.1.1
         with:
           path: './gradle.properties'
-          properties: 'mod_version minecraft_version archives_base_name'
+          properties: 'mod_version minecraft_version minimum_minecraft_version archives_base_name'
 
       - name: Build
         run: ./gradlew build
@@ -83,6 +83,7 @@ jobs:
           game-version-filter: none
           game-versions: |
             ${{ steps.read_property.outputs.minecraft_version }}
+            ${{ steps.read_property.outputs.minimum_minecraft_version }}
 
           dependencies: |
             forge-config-api-port(optional){modrinth:ohNO6lps}{curseforge:547434}

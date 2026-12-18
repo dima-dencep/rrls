@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 @Mixin(value = LoadingOverlay.class, priority = 999)
 public abstract class LoadingOverlayMixin extends Overlay {
     @ModifyConstant(
-            method = "extractRenderState",
+            method = {"fadeOutAnim", "fadeInAnim"},
             constant = {
                     @Constant(
                             floatValue = LoadingOverlay.FADE_OUT_TIME,

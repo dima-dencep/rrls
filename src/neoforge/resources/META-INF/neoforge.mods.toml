@@ -13,7 +13,7 @@ updateJSONURL = "https://api.modrinth.com/updates/rrls/forge_updates.json?neofor
 authors = "dima_dencep"
 credits = "ne4t0gg, nneewwtt, Madis0, notlin, oldveseliyschoolnik, GodGun968, TheBossMagnus, LostLuma, FITFC, Gazmanovich, TheLegendofSaram, thesh1xx, yichifauzi, MATRIX-feather, Emperormummy, StarmanMine142"
 description = "Makes resource packs load in the background, allowing you to do other things while waiting!"
-logoFile = "icon.png"
+iconFile = "icon.png"
 
 [[mixins]]
 config = "rrls.mixins.json"
@@ -23,13 +23,13 @@ config = "rrls-forge.mixins.json"
 [[dependencies.rrls]]
 modId = "neoforge"
 type = "required"
-versionRange = "[${neoforge_version},]"
+versionRange = "[${minimum_neoforge_version},]"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.rrls]]
 modId = "minecraft"
 type = "required"
-versionRange = "[${minecraft_version},)"
+versionRange = "[${minimum_minecraft_version},)"
 ordering = "NONE"
 side = "BOTH"

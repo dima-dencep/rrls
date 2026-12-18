@@ -18,13 +18,10 @@
     "compat.OverlayMixin",
     "compat.RendererKeyboardMouseMixin",
     "compat.ServerPackManagerMixin",
-    "workaround.CommandEncoderMixin",
     "workaround.CompilationCacheMixin",
     "workaround.EntityRenderDispatcherMixin",
     "workaround.GuiGraphicsExtractorMixin",
-    "workaround.ReloadableResourceManagerMixin",
-    "workaround.TextureManagerMixin",
-    "workaround.textures.AbstractTextureMixin"
+    "workaround.ReloadableResourceManagerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -34,11 +34,6 @@ public class FallbackConfigImpl implements RrlsConfig {
     }
 
     @Override
-    public boolean enableScissor() {
-        return false;
-    }
-
-    @Override
     public Type type() {
         return Type.PROGRESS;
     }

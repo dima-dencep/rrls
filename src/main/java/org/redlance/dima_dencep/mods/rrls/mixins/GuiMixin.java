@@ -13,25 +13,20 @@ package org.redlance.dima_dencep.mods.rrls.mixins;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
 import org.redlance.dima_dencep.mods.rrls.Rrls;
 import org.redlance.dima_dencep.mods.rrls.RrlsConfig;
-import org.redlance.dima_dencep.mods.rrls.utils.DummyGuiGraphics;
 import org.redlance.dima_dencep.mods.rrls.utils.OverlayHelper;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.gui.screens.Overlay;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import java.util.function.Consumer;
 
 @Mixin(Gui.class)
 public class GuiMixin {
@@ -45,15 +40,10 @@ public class GuiMixin {
                     target = "Lnet/minecraft/client/gui/Hud;extractDeferredSubtitles()V"
             )
     )
-    public void rrls$miniRender(DeltaTracker deltaTracker, boolean shouldRenderLevel, boolean resourcesLoaded, CallbackInfo ci, @Local(ordinal = 0) GuiGraphicsExtractor graphics) {
+    public void rrls$miniRender(CallbackInfo ci, @Local(ordinal = 0) GuiGraphicsExtractor graphics) {
         try {
-            if (OverlayHelper.isRenderingState(this.overlay)) {
-                rrls$enableScissor(graphics, this.overlay, overlay -> overlay.extractRenderState(
-                        DummyGuiGraphics.INSTANCE, 0, 0, deltaTracker.getGameTimeDeltaTicks()
-                ));
-
-                if (this.overlay != null && RrlsConfig.INSTANCE.miniRender())
-                    this.overlay.rrls$miniRender(graphics, deltaTracker.getGameTimeDeltaTicks());
+            if (this.overlay != null && RrlsConfig.INSTANCE.miniRender() && OverlayHelper.isRenderingState(this.overlay)) {
+                this.overlay.rrls$miniRender(graphics);
             }
 
         } catch (RuntimeException ex) {
@@ -70,21 +60,6 @@ public class GuiMixin {
     public Overlay rrls$blockOverlay(Overlay original) {
         if (RrlsConfig.INSTANCE.blockOverlay() && OverlayHelper.isRenderingState(original)) return null;
         return original;
-    }
-
-    @Unique
-    private static void rrls$enableScissor(GuiGraphicsExtractor graphics, Overlay overlay, Consumer<Overlay> consumer) {
-        if (RrlsConfig.INSTANCE.enableScissor()) {
-            graphics.pose().pushMatrix();
-            graphics.enableScissor(0, 0, 0, 0);
-
-            consumer.accept(overlay);
-
-            graphics.disableScissor();
-            graphics.pose().popMatrix();
-        } else {
-            consumer.accept(overlay);
-        }
     }
 
     @WrapOperation(

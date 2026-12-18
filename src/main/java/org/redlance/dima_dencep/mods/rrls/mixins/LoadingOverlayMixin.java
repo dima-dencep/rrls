@@ -19,12 +19,10 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
-import org.joml.Vector4f;
 import org.objectweb.asm.Opcodes;
 import org.redlance.dima_dencep.mods.rrls.Rrls;
 import org.redlance.dima_dencep.mods.rrls.RrlsConfig;
 import org.redlance.dima_dencep.mods.rrls.config.Type;
-import org.redlance.dima_dencep.mods.rrls.utils.DummyGuiGraphics;
 import org.redlance.dima_dencep.mods.rrls.utils.OverlayHelper;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -64,8 +62,6 @@ public abstract class LoadingOverlayMixin extends Overlay {
     private FocusableTextWidget rrls$textWidget;
     @Unique
     private long rrls$atEndStart = -1L;
-    @Unique
-    private boolean rrls$isFinished;
 
     @Inject(
             method = "<init>",
@@ -84,22 +80,19 @@ public abstract class LoadingOverlayMixin extends Overlay {
     }
 
     @Override
-    public void rrls$miniRender(GuiGraphicsExtractor graphics, float partialTick) {
+    public void rrls$miniRender(GuiGraphicsExtractor graphics) {
         int i = graphics.guiWidth();
         int j = graphics.guiHeight();
 
-        long fadeTime = RrlsConfig.INSTANCE.interpolateAtEnd() ? this.rrls$atEndStart : this.fadeOutStart;
+        float fade = rrls$fadeAnim();
 
         float ease = 1.0F;
         if (RrlsConfig.INSTANCE.interpolateProgress()) {
             ease -= RrlsConfig.INSTANCE.easing().invoke(this.currentProgress, RrlsConfig.INSTANCE.easingArg());
 
-        } else if (fadeTime > -1L) {
-            float f = (float)(Util.getMillis() - fadeTime) / RrlsConfig.INSTANCE.animationSpeed();
-            ease -= RrlsConfig.INSTANCE.easing().invoke(Mth.clamp(f, 0.0F, 1.0F), RrlsConfig.INSTANCE.easingArg());
+        } else if (fade > -1.0F) {
+            ease -= RrlsConfig.INSTANCE.easing().invoke(Math.clamp(fade, 0.0F, 1.0F), RrlsConfig.INSTANCE.easingArg());
         }
-
-        if (ease <= 0.0F) this.rrls$isFinished = true;
 
         int easeAlpha = Mth.ceil(Mth.lerp(ease, 4.0F /* Fuck Font#adjustColor */, 255.0F));
         int easeColor = ARGB.color(easeAlpha, 255, 255, 255);
@@ -128,16 +121,21 @@ public abstract class LoadingOverlayMixin extends Overlay {
                         mutable.withColor(RainbowUtils.rainbowColor(easeAlpha));
                     }
 
-                    rrls$textWidget.extractRenderState(graphics, 0, 0, partialTick);
+                    rrls$textWidget.extractRenderState(graphics);
                 }
             }
             case NONE -> {}
         }
     }
 
+    @Unique
+    private float rrls$fadeAnim() {
+        long fadeStart = RrlsConfig.INSTANCE.interpolateAtEnd() ? this.rrls$atEndStart : this.fadeOutStart;
+        return fadeStart > -1L ? (float) (Util.getMillis() - fadeStart) / RrlsConfig.INSTANCE.animationSpeed() : -1.0F;
+    }
+
     @Override
     public void rrls$resetProgress() {
-        this.rrls$isFinished = false;
         this.currentProgress = 0;
         this.rrls$atEndStart = -1L;
         this.fadeOutStart = -1L;
@@ -156,27 +154,16 @@ public abstract class LoadingOverlayMixin extends Overlay {
         }
     }*/
 
-    @WrapOperation(
-            method = "extractRenderState",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/Gui;screen()Lnet/minecraft/client/gui/screens/Screen;"
-            )
-    )
-    public Screen rrls$screenRender(Gui instance, Operation<Screen> original, @Local(argsOnly = true) GuiGraphicsExtractor graphics) {
-        if (graphics instanceof DummyGuiGraphics) return null;
-        return original.call(instance);
-    }
-
     @WrapWithCondition(
-            method = "extractRenderState",
+            method = "update",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/client/gui/Gui;setOverlay(Lnet/minecraft/client/gui/screens/Overlay;)V"
             )
     )
-    public boolean rrls$reinitScreen(Gui instance, Overlay loadingGui) {
-        boolean isRemoved = rrls$getState() == OverlayHelper.State.DEFAULT || this.rrls$isFinished;
+    public boolean rrls$removeWhenFaded(Gui instance, Overlay overlay) {
+        boolean isRemoved = rrls$getState() == OverlayHelper.State.DEFAULT || RrlsConfig.INSTANCE.interpolateProgress()
+                || rrls$fadeAnim() >= 1.0F;
         if (isRemoved) Rrls.LOGGER.info("Overlay is removed!");
 
         return isRemoved;
@@ -191,18 +178,6 @@ public abstract class LoadingOverlayMixin extends Overlay {
     )
     public boolean rrls$reinitScreen(Screen instance, int width, int height) {
         return RrlsConfig.INSTANCE.reInitScreen();
-    }
-
-    @WrapOperation(
-            method = "extractRenderState",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/util/ARGB;setVector4fFromARGB32(Lorg/joml/Vector4f;I)Lorg/joml/Vector4f;"
-            )
-    )
-    public Vector4f rrls$_clearColor(Vector4f dest, int color, Operation<Vector4f> original, @Local(argsOnly = true) GuiGraphicsExtractor graphics) {
-        if (graphics instanceof DummyGuiGraphics) return dest;
-        return original.call(dest, color);
     }
 
     @WrapOperation(
