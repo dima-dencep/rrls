@@ -9,8 +9,6 @@
     "rrls.configuration.rgbProgress": "彩色进度条",
     "rrls.configuration.rgbProgress.tooltip": "§c可能会引发癫痫",
     "rrls.configuration.miniRender": "资源包重新加载进度提示",
-    "rrls.configuration.enableScissor": "裁剪默认覆盖层的渲染效果",
-    "rrls.configuration.enableScissor.tooltip": "如果窗口被颜色（大多为黑色）填满，就启用此功能",
     "rrls.configuration.type": "在重新加载时将会显示什么",
     "rrls.configuration.reloadText": "如果在上方选择了TEXT选项，将会显示的文本内容。",
     "rrls.configuration.interpolateProgress": "插值计算进度",
