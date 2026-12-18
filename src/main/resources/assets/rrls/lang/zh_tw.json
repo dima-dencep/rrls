@@ -9,8 +9,6 @@
     "rrls.configuration.rgbProgress": "彩色進度條",
     "rrls.configuration.rgbProgress.tooltip": "§c可能會引起癲癇",
     "rrls.configuration.miniRender": "資源包（重新）載入進度顯示",
-    "rrls.configuration.enableScissor": "修剪預設疊加層的繪製效果",
-    "rrls.configuration.enableScissor.tooltip": "如果視窗被顏色淹沒（大部分為黑色），則啟用此功能",
     "rrls.configuration.type": "在重新載入時會顯示什麼",
     "rrls.configuration.reloadText": "如果上方選擇為 TEXT，將顯示下列文字。",
     "rrls.configuration.interpolateProgress": "插值進度",
