@@ -23,8 +23,6 @@
     "rrls.configuration.skipForgeOverlay": "Reemplaza la superposición de carga de (Neo)Forge con la de vainilla",
     "rrls.configuration.interpolation": "Interpolación",
     "rrls.configuration.hide.all": "Todas las superposiciones",
-    "rrls.configuration.enableScissor": "Recorta el renderizado de la superposición predeterminada",
-    "rrls.configuration.enableScissor.tooltip": "Actívalo si la ventana se llena de color (principalmente negro)",
     "rrls.configuration.interpolateProgress": "Interpolar progreso",
     "rrls.configuration.interpolateAtEnd.tooltip": "Inicia la interpolación solo cuando la barra de progreso esté completamente llena.",
     "rrls.configuration.ease": "Easing",

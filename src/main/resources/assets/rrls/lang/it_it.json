@@ -12,8 +12,6 @@
     "rrls.configuration.interpolation": "Interpolazione",
     "rrls.configuration.other": "Altro",
     "rrls.configuration.platform": "Specifico della piattaforma",
-    "rrls.configuration.enableScissor": "Ritaglia il rendering della sovrapposizione predefinita",
-    "rrls.configuration.enableScissor.tooltip": "Attiva questa opzione se la finestra è invasa da colore (per lo più nero)",
     "rrls.configuration.interpolateProgress": "Interpola avanzamento",
     "rrls.configuration.type.progress": "Barra di avanzamento",
     "rrls.configuration.doubleload.force": "Forza caricamento",

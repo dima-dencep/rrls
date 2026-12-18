@@ -9,8 +9,6 @@
     "rrls.configuration.rgbProgress": "Multicolor",
     "rrls.configuration.rgbProgress.tooltip": "§cPUEDE CAUSAR EPILEPSIA",
     "rrls.configuration.miniRender": "Renderizar una versión reducida (oculta) de la superposición",
-    "rrls.configuration.enableScissor": "Recortar el renderizado de la superposición predeterminada",
-    "rrls.configuration.enableScissor.tooltip": "Activá esta opción si la ventana se llena de color (principalmente negro)",
     "rrls.configuration.type": "Qué se mostrará al recargar",
     "rrls.configuration.reloadText": "El texto que se mostrará si se selecciona TEXTO arriba",
     "rrls.configuration.interpolateProgress": "Interpolar el progreso",

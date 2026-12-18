@@ -17,8 +17,6 @@
     "rrls.configuration.type.text": "Карыстальніцкі тэкст",
     "rrls.configuration.other": "Іншае",
     "rrls.configuration.platform": "Залежна ад платформы",
-    "rrls.configuration.enableScissor": "Абрэзаць адмалёўку стандартнай накладкі",
-    "rrls.configuration.enableScissor.tooltip": "Уключыце, калі вакно заліта колерам (пераважна чорным)",
     "rrls.configuration.interpolateProgress": "Інтэрпаляцыя прагрэсу",
     "rrls.configuration.interpolateProgress.tooltip": "У ванільным Minecraft інтэрпаляцыя пачынаецца каля 75%. Уключыце яе, калі хочаце інтэрпаляцыю на аснове прагрэсу.\nГэта можа прывесці да ранняга згасання, але яна неабходна для некаторых функцый плаўнасці.",
     "rrls.configuration.ease": "Згладжванне",
