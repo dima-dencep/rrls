@@ -23,8 +23,6 @@
     "rrls.configuration.interpolation": "Интерполяция",
     "rrls.configuration.other": "Башка",
     "rrls.configuration.platform": "Платформага бәйле",
-    "rrls.configuration.enableScissor": "Стандарт катлам рендерингын кыскарту",
-    "rrls.configuration.enableScissor.tooltip": "Тәрәзә төс белән тулганда (гадәттә кара) моны кабызыгыз",
     "rrls.configuration.interpolateAtEnd.tooltip": "Интерполяцияне прогресс баганасы тулысынча тулганда гына башлау.",
     "rrls.configuration.ease": "Easing",
     "rrls.configuration.ease.tooltip": "Карагыз: https://easings.net/",
